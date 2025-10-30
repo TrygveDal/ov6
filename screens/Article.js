@@ -6,6 +6,8 @@ const ArticleScreen = ({navigation, route}) => {
 
   const {article_id} = route.params;
   const [article, setArticle] = useState({id: 0, title: '', displayText: 'empty...'});
+  const [title, setTitle] = useState(article.title);
+  const [displayText, setDisplayText] = useState(article.displayText);
 
   const images = {
     trash: require('./images/trash.png'),
@@ -20,12 +22,12 @@ const ArticleScreen = ({navigation, route}) => {
           })
     }
 
-  const editArticle = () => {
-    
-  }
-
   const deleteArticle = () => {
-
+    fetch("https://unvigorous-unmanfully-stephanie.ngrok-free.dev/artikler/"+article.id,
+      {method: 'DELETE'}
+    ).then(() => {
+      navigation.goBack()
+    })
   }
   
     useEffect(() => {
@@ -36,8 +38,8 @@ const ArticleScreen = ({navigation, route}) => {
     <ScrollView>
       <LargeTextbox key={'article_'+article.id} title={article.title} displayText={article.displayText} />
       <View style={{flex: 1, flexDirection: 'row', justifyContent: 'space-between'}}>
-        <Pressable onPress={()=>{}}><Image source={images.edit} style={{width: 100, height: 100}} /></Pressable>
-        <Pressable onPress={()=>{}}><Image source={images.trash} style={{width: 100, height: 100}} /></Pressable>
+        <Pressable onPress={()=>{navigation.navigate('Edit', {article: article})}}><Image source={images.edit} style={{width: 100, height: 100}} /></Pressable>
+        <Pressable onPress={()=>{deleteArticle()}}><Image source={images.trash} style={{width: 100, height: 100}} /></Pressable>
       </View>
       
     </ScrollView>

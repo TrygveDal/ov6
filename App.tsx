@@ -5,6 +5,7 @@ import HomeScreen from './screens/Home';
 import RestaurantsScreen from './screens/Restaurants';
 import ArticleScreen from './screens/Article';
 import CreateDataScreen from './screens/CreateData';
+import EditDataScreen from './screens/EditData';
 
 const Stack = createNativeStackNavigator();
 
@@ -28,6 +29,10 @@ const App = () => {
         <Stack.Screen
           name="Create"
           component={CreateDataScreen}
+          />
+          <Stack.Screen
+          name="Edit"
+          component={EditDataScreen}
           />
       </Stack.Navigator>
     </NavigationContainer>

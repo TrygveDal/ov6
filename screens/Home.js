@@ -12,6 +12,7 @@ const HomeScreen = ({navigation}) => {
   }
   const [cards, setCards] = useState([]);
 
+
   const header_items = ['Restaurants', 'Takeaway', 'About us'];
 
   const getCards = () => {
@@ -25,7 +26,7 @@ const HomeScreen = ({navigation}) => {
 
   useEffect(() => {
     getCards()
-  }, []);
+  });
 
   
   

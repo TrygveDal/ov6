@@ -1,9 +1,7 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState} from 'react';
 import { View, StyleSheet, Text, TextInput, Button } from 'react-native';
 
 const CreateDataScreen = ({navigation}) => {
-
-  const [article, setArticle] = useState({title: '', displayText: 'empty...'});
 
   const [title, setTitle] = useState('');
   const [displayText, setDisplayText] = useState('');
@@ -26,17 +24,16 @@ const CreateDataScreen = ({navigation}) => {
   }
 
   return (
-    <View>
-      <Text>Title:</Text>
+      <View>
+        <Text>Title:</Text>
       <TextInput style={styles.input} onChangeText={setTitle} value={title} />
       <Text>Text:</Text>
       <TextInput style={styles.input} onChangeText={setDisplayText} value={displayText} />
       <Button title="Submit" onPress={() => {
-        setArticle({title: title, displayText: displayText});
-        postArticle;
-        navigation.navigate('Home');
+        postArticle();
+        navigation.goBack();
         }} />
-    </View>
+      </View>
   );
 }
 
